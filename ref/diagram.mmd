@@ -1,0 +1,42 @@
+---
+title: Language Tutor Agent - Arquitetura
+---
+graph TD
+    subgraph User["👤 Usuário"]
+        A[CLI / Interface]
+    end
+
+    subgraph Agent["🤖 LanguageTutorAgent"]
+        B[agent.py]
+        C[config.py]
+        H[Histórico de Conversa]
+    end
+
+    subgraph Prompts["📝 System Prompts"]
+        D[base_system.md]
+        E[language_configs/]
+        E --> E1[english.md]
+        E --> E2[spanish.md]
+        E --> E3[french.md]
+    end
+
+    subgraph Providers["☁️ Provedores de IA"]
+        F1[OpenAI API]
+        F2[Ollama Local]
+        F3[Docker Model Runner]
+    end
+
+    A -->|"Mensagem"| B
+    B --> C
+    B --> H
+    B -->|"Carrega"| D
+    B -->|"Carrega"| E
+    D -->|"System Prompt"| Providers
+    H -->|"Context"| Providers
+    Providers -->|"Resposta"| B
+    B -->|"Resposta formatada"| A
+
+    style User fill:#e1f5fe
+    style Agent fill:#fff3e0
+    style Prompts fill:#e8f5e9
+    style Providers fill:#fce4ec
